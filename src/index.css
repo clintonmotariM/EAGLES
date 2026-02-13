@@ -2,11 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom Scrollbar Hiding */
+/* 1. Global Smoothness */
+html {
+  scroll-behavior: smooth;
+  /* Match the Eagles "Cream" Theme (amber-50) immediately */
+  background-color: #FFFBEB; 
+}
+
+/* 2. Premium Font Rendering (Makes text look sharper) */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. Utility: Hide Scrollbar (for horizontal photo sliders) */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
 .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    -ms-overflow-style: none; /* IE and Edge */
+    /* 'scrollbar-width' is only supported in Firefox; safe to ignore warning as fallbacks exist */
+    scrollbar-width: none; /* Firefox */
 }

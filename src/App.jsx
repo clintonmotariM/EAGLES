@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import { THEME_MIDNIGHT } from './theme';
 import { roomsData } from './data/rooms';
 import { buildingData } from './data/building';
@@ -28,29 +28,65 @@ const App = () => {
   };
 
   return (
-    <div className={`min-h-screen ${THEME_MIDNIGHT.colors.bg} font-sans`}>
+    <div className={`min-h-screen ${THEME_MIDNIGHT.colors.bg} font-sans selection:bg-red-900 selection:text-white`}>
       
       {/* --- VIEW 1: LANDING PAGE --- */}
       {currentView === 'list' && (
-        <div className="p-4 max-w-md mx-auto pb-24">
-          <div className="mb-6 pt-4">
-            <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">The Heights</h1>
-            <p className={THEME_MIDNIGHT.colors.textMuted}>Thika, Kiambu • Premium Living</p>
+        <div className="max-w-md mx-auto pb-24 min-h-screen relative">
+          
+          {/* 1. Header Section */}
+          <div className="px-6 pt-8 mb-6">
+            <h1 className={`text-4xl font-black uppercase tracking-tighter ${THEME_MIDNIGHT.colors.textMain}`}>
+              {buildingData.name}
+            </h1>
+            <div className="flex items-center gap-2 mt-1">
+              <span className={`h-1 w-8 ${THEME_MIDNIGHT.colors.primaryGradient} rounded-full`}></span>
+              <p className={`text-xs font-bold uppercase tracking-wide ${THEME_MIDNIGHT.colors.textMuted}`}>
+                {buildingData.tagline}
+              </p>
+            </div>
           </div>
 
-          {/* 1. The Building Hero Card */}
-          <BuildingShowcase data={buildingData} />
+          {/* 2. Building Showcase (The Hero Card) */}
+          <div className="px-4">
+            <BuildingShowcase data={buildingData} />
+          </div>
 
-          {/* 2. The Room List */}
-          {roomsData.map(room => (
-            <RoomCard key={room.id} room={room} onViewGallery={handleViewGallery} />
-          ))}
+          {/* Section Divider */}
+          <div className="px-6 mb-6 flex items-center gap-3">
+            <div className="h-px bg-stone-300 flex-1"></div>
+            <span className={`text-[10px] font-black uppercase tracking-widest ${THEME_MIDNIGHT.colors.textMuted}`}>
+              Available Units
+            </span>
+            <div className="h-px bg-stone-300 flex-1"></div>
+          </div>
 
-          {/* 3. Gatekeeper WhatsApp Button */}
-          <a href="https://wa.me/254700000000?text=I'm%20at%20the%20gate" className="fixed bottom-6 right-6 bg-[#25D366] text-slate-900 p-4 rounded-full shadow-lg hover:scale-110 transition-transform z-50 flex items-center justify-center font-bold gap-2">
-            <MessageCircle size={24} />
-            <span className="text-xs hidden sm:block">Chat with Gatekeeper</span>
-          </a>
+          {/* 3. Room List */}
+          <div className="px-4 space-y-6">
+            {roomsData.map(room => (
+              <RoomCard 
+                key={room.id} 
+                room={room} 
+                onViewGallery={handleViewGallery} 
+              />
+            ))}
+          </div>
+
+          {/* 4. Gatekeeper / Caretaker Button */}
+          <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+            <a 
+              href="tel:+254700000000" 
+              className="bg-stone-900 text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center border-2 border-stone-700"
+            >
+              <Phone size={24} />
+            </a>
+            <a 
+              href="https://wa.me/254700000000?text=Hello%20Eagles%20Management,%20I%20am%20interested%20in%20an%20apartment." 
+              className="bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center border-2 border-white"
+            >
+              <MessageCircle size={24} />
+            </a>
+          </div>
         </div>
       )}
 

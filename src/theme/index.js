@@ -1,27 +1,28 @@
 export const THEME_MIDNIGHT = {
   colors: {
-    primaryGradient: 'bg-gradient-to-r from-indigo-500 via-blue-500 to-indigo-600',
-    solidAccent: 'text-indigo-400',
+    // EAGLES NEST DNA: Maroon & Cream
+    primaryGradient: 'bg-gradient-to-br from-red-900 via-red-800 to-red-900',
+    solidAccent: 'text-red-900',
     
-    // Deep Dark Backgrounds
-    bg: 'bg-slate-950', 
-    surface: 'bg-slate-900/60 backdrop-blur-xl',
-    surfaceSolid: 'bg-slate-900',
+    // Light & Airy Backgrounds
+    bg: 'bg-amber-50', 
+    surface: 'bg-white shadow-lg shadow-stone-300/50',
+    surfaceSolid: 'bg-stone-50',
     
-    // Typography
-    textMain: 'text-white',
-    textMuted: 'text-slate-400',
+    // Typography (Dark text on light background)
+    textMain: 'text-slate-900',
+    textMuted: 'text-slate-600',
     
     // UI Elements
-    border: 'border-white/10',
-    glow: 'shadow-[0_0_20px_rgba(99,102,241,0.25)]',
-    glowHover: 'hover:shadow-[0_0_30px_rgba(99,102,241,0.4)]',
+    border: 'border-stone-300',
+    glow: 'shadow-md', // Subtler shadow for light theme
+    glowHover: 'hover:shadow-xl hover:shadow-red-900/20',
     
-    // Status
-    success: 'text-emerald-400',
-    available: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
-    unavailable: 'bg-slate-500/20 text-slate-300 border-slate-500/50',
-    warning: 'bg-amber-500/20 text-amber-300 border-amber-500/50'
+    // Status Colors
+    success: 'text-emerald-800',
+    available: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    unavailable: 'bg-slate-200 text-slate-500 border-slate-300',
+    warning: 'bg-amber-100 text-amber-800 border-amber-300'
   },
-  radius: 'rounded-2xl',
+  radius: 'rounded-lg', // Slightly sharper corners as per your design
 };
